@@ -1,0 +1,13 @@
+capacity_id,platform,daypart,quarter,total_avails,booked_impressions,fill_rate_pct,content_event,scte35_configured,utilization_index
+CAP-9001,TNT,Primetime,2026-Q2,62000000,52000000,83.9,NBA Playoffs,False,0.92
+CAP-9002,Max,Primetime,2026-Q2,78000000,60500000,77.6,Max Originals,True,0.81
+CAP-9003,Discovery+,Daytime,2026-Q2,54000000,40200000,74.4,Lifestyle Bundle,True,0.74
+CAP-9004,CNN,Morning,2026-Q2,36000000,30100000,83.6,News Live,True,0.85
+CAP-9005,TLC,Evening,2026-Q2,31000000,24000000,77.4,Reality Block,True,0.79
+CAP-9006,Eurosport,Weekend,2026-Q2,42000000,39600000,94.3,MotoGP,True,0.97
+CAP-9007,TNT,Late Night,2026-Q2,25000000,23000000,92.0,NBA Highlights,True,0.93
+CAP-9008,Max,Daytime,2026-Q3,69000000,50000000,72.5,Drama Catalog,True,0.76
+CAP-9009,Discovery+,Weekend,2026-Q3,57000000,51500000,90.4,Sports Docs,True,0.95
+CAP-9010,CNN,Primetime,2026-Q3,34000000,31200000,91.8,Election Special,True,0.94
+CAP-9011,TLC,Daytime,2026-Q3,28000000,20600000,73.6,Home Shows,True,0.75
+CAP-9012,Eurosport,Primetime,2026-Q3,39000000,36500000,93.6,Champions Feed,False,0.96

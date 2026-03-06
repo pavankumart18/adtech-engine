@@ -1,0 +1,13 @@
+inventory_id,platform,daypart,audience_tier,list_cpm,standard_cost,inventory_type,status,currency,content_genre
+RC-8001,TNT,Primetime,Tier-1,39.0,22.0,Premium Live,Active,USD,Sports
+RC-8002,Max,Primetime,Tier-1,36.5,20.5,Premium OTT,Active,USD,Entertainment
+RC-8003,Discovery+,Daytime,Tier-2,28.0,16.2,OTT,Active,USD,Lifestyle
+RC-8004,CNN,Morning,Tier-2,24.0,13.8,Linear,Active,USD,News
+RC-8005,TLC,Evening,Tier-2,22.5,12.9,Linear,Active,USD,Reality
+RC-8006,Eurosport,Weekend,Tier-1,34.0,19.4,Premium Live,Active,EUR,Sports
+RC-8007,TNT,Late Night,Tier-3,18.5,10.2,Linear,Active,USD,Sports
+RC-8008,Max,Daytime,Tier-2,25.5,14.7,OTT,Active,USD,Drama
+RC-8009,Discovery+,Weekend,Tier-1,31.0,17.8,OTT,Deprecated,USD,Sports
+RC-8010,CNN,Primetime,Tier-1,33.5,19.0,Linear,Active,USD,News
+RC-8011,TLC,Daytime,Tier-3,16.0,9.5,Linear,Active,USD,Lifestyle
+RC-8012,Eurosport,Primetime,Tier-1,35.0,20.2,Premium Live,Active,EUR,Sports

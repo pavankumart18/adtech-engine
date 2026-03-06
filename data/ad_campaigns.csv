@@ -1,0 +1,21 @@
+campaign_id,advertiser_name,agency,audience_segment,platform_mix,campaign_type,flight_start,flight_end,requested_impressions,quoted_cpm,total_budget,region,status,olli_match_rate,currency
+CAMP-3001,Ford Motor Co.,WPP,Auto Intenders,TNT|Max,Performance,2026-04-01,2026-06-30,112458471,30.10,3385000,US,Planned,40%,USD
+CAMP-3002,Nike,Omnicom,Sports Fans,Discovery+|Max,Brand,2026-04-08,2026-07-07,110869565,32.20,3570000,UK,Planned,44%,USD
+CAMP-3003,Coca-Cola,Publicis,Family Shoppers,CNN|TNT,Performance,2026-04-15,2026-07-14,109475218,34.30,3755000,Germany,Planned,48%,EUR
+CAMP-3004,Procter & Gamble,IPG,Tech Upgraders,TLC|Discovery+,Brand,2026-04-22,2026-07-21,108241758,36.40,3940000,France,Planned,52%,EUR
+CAMP-3005,Geico,Dentsu,Health Aware,Eurosport|Max,Performance,2026-04-29,2026-07-28,107142857,38.50,4125000,MENA,Planned,56%,USD
+CAMP-3006,Samsung,WPP,Auto Intenders,TNT|Max,Brand,2026-05-06,2026-08-04,106157635,40.60,4310000,Canada,Planned,60%,USD
+CAMP-3007,Pfizer,Omnicom,Sports Fans,Discovery+|Max,Performance,2026-05-13,2026-08-11,160535714,28.00,4495000,Poland,Planned,64%,EUR
+CAMP-3008,McDonald's,Publicis,Family Shoppers,CNN|TNT,Brand,2026-05-20,2026-08-18,155481727,30.10,4680000,Australia,Planned,36%,USD
+CAMP-3009,Amazon,IPG,Tech Upgraders,TLC|Discovery+,Performance,2026-05-27,2026-08-25,151086956,32.20,4865000,US,Planned,40%,USD
+CAMP-3010,Apple,Dentsu,Health Aware,Eurosport|Max,Brand,2026-06-03,2026-09-01,147230320,34.30,5050000,UK,Planned,44%,USD
+CAMP-3011,Unilever,WPP,Auto Intenders,TNT|Max,Performance,2026-06-10,2026-09-08,143818681,36.40,5235000,Germany,Planned,48%,EUR
+CAMP-3012,Toyota,Omnicom,Sports Fans,Discovery+|Max,Brand,2026-06-17,2026-09-15,140779220,38.50,5420000,France,Planned,52%,EUR
+CAMP-3013,L'Oreal,Publicis,Family Shoppers,CNN|TNT,Performance,2026-06-24,2026-09-22,138054187,40.60,5605000,MENA,Planned,56%,USD
+CAMP-3014,Verizon,IPG,Tech Upgraders,TLC|Discovery+,Brand,2026-07-01,2026-09-29,206785714,28.00,5790000,Canada,Planned,60%,USD
+CAMP-3015,State Farm,Dentsu,Health Aware,Eurosport|Max,Performance,2026-07-08,2026-10-06,198504983,30.10,5975000,Poland,Planned,64%,EUR
+CAMP-3016,T-Mobile,WPP,Auto Intenders,TNT|Max,Brand,2026-07-15,2026-10-13,191304347,32.20,6160000,Australia,Planned,36%,USD
+CAMP-3017,Budweiser,Omnicom,Sports Fans,Discovery+|Max,Performance,2026-07-22,2026-10-20,184985422,34.30,6345000,US,Planned,40%,USD
+CAMP-3018,DraftKings,Publicis,Family Shoppers,CNN|TNT,Brand,2026-07-29,2026-10-27,179395604,36.40,6530000,UK,Planned,44%,USD
+CAMP-3019,Hyundai,IPG,Tech Upgraders,TLC|Discovery+,Performance,2026-08-05,2026-11-03,174415584,38.50,6715000,Germany,Planned,48%,EUR
+CAMP-3020,Progressive,Dentsu,Health Aware,Eurosport|Max,Brand,2026-08-12,2026-11-10,169950738,40.60,6900000,France,Planned,52%,EUR

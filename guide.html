@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WBD Converged AdTech Deal Engine - Demo Companion Guide</title>
+    <meta name="description" content="Companion guide for demoing the WBD Converged AdTech Deal Engine." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --accent: #ff6600;
+            --accent-dark: #cc5200;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .brand span {
+            color: var(--accent-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-link {
+            text-decoration: none;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            background: #fff;
+            border-radius: 8px;
+            padding: 8px 11px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-link:hover {
+            border-color: var(--accent);
+            color: var(--accent-dark);
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 20px 56px;
+        }
+
+        .guide {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 2px 20px rgba(2, 6, 23, 0.04);
+        }
+
+        .guide h1,
+        .guide h2,
+        .guide h3 {
+            color: var(--text);
+            line-height: 1.35;
+            margin: 1.1em 0 0.45em;
+        }
+
+        .guide h1 {
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+
+        .guide h2 {
+            font-size: 1.35rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.1em;
+        }
+
+        .guide h3 {
+            font-size: 1.08rem;
+        }
+
+        .guide p {
+            color: #1f2937;
+            margin: 0.45em 0;
+        }
+
+        .guide blockquote {
+            margin: 0.9em 0;
+            border-left: 4px solid var(--accent);
+            background: #fff7ed;
+            padding: 10px 14px;
+            color: #7c2d12;
+            border-radius: 6px;
+        }
+
+        .guide ul,
+        .guide ol {
+            margin: 0.5em 0 0.9em 1.3em;
+            color: #1f2937;
+        }
+
+        .guide li {
+            margin: 0.28em 0;
+        }
+
+        .guide hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 1em 0;
+        }
+
+        .guide code {
+            font-family: "IBM Plex Mono", "Consolas", monospace;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px 5px;
+            font-size: 0.84em;
+        }
+
+        .guide table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.7em 0 1.2em;
+            font-size: 0.9rem;
+        }
+
+        .guide th,
+        .guide td {
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .guide th {
+            background: #f8fafc;
+            font-weight: 700;
+        }
+
+        @media (max-width: 720px) {
+            .topbar-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .guide {
+                padding: 16px;
+            }
+            .guide table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <a href="." class="brand">WBD <span>Demo Companion Guide</span></a>
+            <div class="nav-links">
+                <a href="index.html" class="btn-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                <a href="story.html" class="btn-link"><i class="bi bi-book"></i> Data Story</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wrap">
+        <article class="guide" id="guideContent"></article>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script id="guideMarkdown" type="text/plain">
+# WBD Converged AdTech Deal Engine — Demo Companion Guide
+
+> **What this is:** A walkthrough document for anyone demoing or reviewing the WBD Deal Engine. Read this before you open the app.
+
+---
+
+## 1. Why We Built This
+
+### The Business Problem
+
+Warner Bros. Discovery is splitting into two companies by mid-2026:
+
+- **Warner Bros. (Streaming & Studios)** — HBO, Max, DC Studios, WB Pictures, WB Games
+- **Discovery Global (Linear & Digital)** — CNN, TNT Sports, Discovery Channel, Food Network, HGTV, TLC, discovery+, Bleacher Report
+
+Discovery Global is the **exclusive ad-sales engine for both entities**. That means one team sells ads across linear TV (cable channels), streaming (Max, discovery+), and digital (Bleacher Report, CNN.com) — all at once. This is called **\"Converged AdTech.\"**
+
+The problem: these systems were never designed to work together. Today, selling a cross-platform ad campaign involves:
+
+- **5+ disconnected systems** — linear traffic logs, streaming ad servers, audience databases, rate cards, compliance databases
+- **Manual spreadsheet work** — sales reps spend 40% of their time pulling data for media plans
+- **Blind spots** — no one knows if the same viewer saw the same Geico ad 4 times across TNT and Max
+- **Revenue leakage** — missed SCTE-35 ad break signals on live TV cause \"dead air\" (no commercial plays = lost money)
+- **Compliance risk** — a beer ad accidentally running on a kids' channel or in Saudi Arabia
+
+### What This Demo Proves
+
+This demo shows Straive's ability to build an **AI-powered agent system** that:
+
+1. Ingests data from 5 WBD enterprise systems simultaneously
+2. Detects hidden risks that humans miss (compliance violations, signal failures, yield leakage)
+3. Generates optimized campaign scenarios automatically
+4. Produces executive-ready recommendations with full audit trails
+
+It mirrors the exact architecture WBD needs: an orchestrator that coordinates specialized AI agents, each responsible for one piece of the ad-ops puzzle.
+
+---
+
+## 2. The Data — What Each Dataset Represents
+
+The demo uses 5 synthetic datasets that mirror WBD's real operational systems. Here's what each one represents and why it matters.
+
+### Dataset 1: Ad Campaigns (was: Opportunities)
+
+**Real-world system it mirrors:** NEO self-serve platform + CRM
+
+This is the starting point — what the advertiser wants to buy.
+
+| Field | What It Means |
+|-------|--------------|
+| `campaign_id` | Unique campaign identifier (CAMP-3001, etc.) |
+| `advertiser_name` | The brand buying ads (Ford, Nike, Geico, etc.) |
+| `agency` | The media agency placing the buy (GroupM, Dentsu, etc.) |
+| `audience_segment` | Who the advertiser wants to reach — these come from WBD's **Olli** audience graph. Examples: \"Truck Enthusiasts\", \"NBA Superfans\", \"First-Time Home Buyers\" |
+| `platform_mix` | Where ads should run — TNT, CNN, Max, Discovery+, HGTV, Food Network, etc. |
+| `quoted_cpm` | Cost Per Mille — what the advertiser is willing to pay per 1,000 impressions |
+| `olli_match_rate` | How well Olli can actually find this audience across 700M device IDs. Low match = campaign will underdeliver |
+
+**Key thing to notice:** The `olli_match_rate` field. If it's below 40%, the system flags it — the advertiser is paying for an audience WBD can't fully reach.
+
+### Dataset 2: Rate Cards (was: SAP Pricing)
+
+**Real-world system it mirrors:** WBD's internal pricing system
+
+This is WBD's \"price list\" — the floor CPM for every type of ad slot.
+
+| Field | What It Means |
+|-------|--------------|
+| `platform` | Which channel/app (TNT, CNN, Max, etc.) |
+| `daypart` | Time of day (Prime, Daytime, Live Sports, News Block, etc.) |
+| `list_cpm` | The minimum price WBD should accept per 1,000 impressions |
+| `audience_tier` | Premium, Standard, Value, or Remnant inventory |
+| `status` | Active, Deprecated (old inventory no longer sold), or Seasonal |
+
+**Key thing to notice:** When a campaign's `quoted_cpm` is below the `list_cpm` for that tier, the system flags it as yield leakage — WBD is leaving money on the table.
+
+### Dataset 3: Inventory Capacity (was: Installed Base)
+
+**Real-world system it mirrors:** StreamX converged delivery platform
+
+This is \"what WBD has to sell\" — available ad impressions by platform and quarter.
+
+| Field | What It Means |
+|-------|--------------|
+| `total_avails` | Total available ad impressions for that platform/quarter |
+| `booked_impressions` | Already sold to other advertisers |
+| `fill_rate_pct` | How full the inventory is (booked / total × 100) |
+| `scte35_configured` | **Critical.** Whether the SCTE-35 ad break signal is configured for this feed. If False on a live event, ads literally cannot play — this causes \"dead air\" |
+| `content_event` | What's airing (NBA Playoffs, Shark Week, House of the Dragon S3, etc.) |
+
+**Key thing to notice:** The `scte35_configured` field. On live events like NBA Playoffs, this is a RED flag if False. SCTE-35 is the digital marker that tells a cable box \"start the commercial now.\" Without it, nothing happens during the ad break.
+
+### Dataset 4: Advertiser IOs (was: Contracts)
+
+**Real-world system it mirrors:** IO (Insertion Order) management system
+
+These are the signed agreements between WBD and advertisers.
+
+| Field | What It Means |
+|-------|--------------|
+| `io_start` / `io_end` | When the campaign is supposed to run |
+| `committed_spend` | How much the advertiser agreed to spend |
+| `frequency_cap` | Max times a viewer should see this ad (e.g., \"3x/day\") |
+| `status` | Active, Expired, Pending, Terminated |
+| `compliance_tier` | What content restrictions apply — \"Standard\", \"Restricted (Alcohol)\", \"Restricted (Gambling)\", \"Kids-Safe\" |
+
+**Key thing to notice:** IOs that are `status: Active` but `io_end` is in the past — these are \"ghost IOs,\" still serving ads after the agreement ended. The system catches these.
+
+### Dataset 5: Delivery Incidents (was: Service Cases)
+
+**Real-world system it mirrors:** Ad delivery monitoring / incident tracking
+
+This is the history of things that went wrong.
+
+| Field | What It Means |
+|-------|--------------|
+| `incident_type` | What happened — \"SCTE-35 Signal Failure\", \"Ad Repetition (Frequency Breach)\", \"Compliance Violation\", \"Dead Air\", \"Wrong Creative Served\", etc. |
+| `severity` | Critical, High, Medium, Low |
+| `revenue_impact_usd` | How much money was lost because of this incident |
+
+**Key thing to notice:** Patterns of SCTE-35 failures or frequency breaches for a specific advertiser signal systemic risk — the system uses this history to flag future campaigns.
+
+---
+
+## 3. The Agent Flow — How to Read the Demo
+
+When you click \"Run Scenario\" on a campaign card, the demo runs a 6-phase AI orchestration pipeline. Here's what happens at each step and what to point out to the audience.
+
+### Phase 0: Intent Analyzer
+
+**What it does:** Reads the campaign and identifies what needs to be solved.
+
+**What to point out:** The system automatically determines this is a cross-platform campaign requiring data from 5 different WBD systems. It frames the problem: reconcile data, compute economics, check compliance, assess risk, recommend.
+
+### Phase 1: Structured Planner
+
+**What it does:** The AI planner decides WHICH tools and agents are needed for THIS specific campaign. Not every campaign needs all tools.
+
+**What to point out:**
+- The planner selects tools dynamically — a simple CNN scatter buy might only need 3 tools, while an NBA Playoffs cross-platform campaign needs all 5
+- It shows WHY each tool was selected and WHY excluded ones were skipped
+- This is the \"autonomous\" part — the system plans its own execution path
+
+### Phase 2: Data Extraction (Tools)
+
+**What it does:** Each tool extracts data from one WBD system, filtered for this specific campaign.
+
+**What to point out (for the tech audience):**
+- Each tool shows the actual SQL-like query it ran
+- The extracted data displays in a mini-table with real values
+- It highlights anomalies inline — e.g., \"SCTE-35 not configured\" shows in orange
+
+**What to point out (for the exec audience):**
+- \"The system just pulled data from 5 different databases in seconds — this replaces hours of manual work by sales ops teams\"
+
+### Phase 3: Agent Analysis (Parallel)
+
+**What it does:** Specialized AI agents analyze the extracted data simultaneously.
+
+The 4 agents:
+
+| Agent | What It Does | What to Watch For |
+|-------|-------------|-------------------|
+| **Yield & Scenarios Agent** | Computes campaign economics and generates 3 scenarios: Maximize Reach, Maximize Yield, Compliance-First | Look at the margin difference between scenarios — Scenario B typically recovers $200K-$600K vs the original quote |
+| **Compliance & Signal Agent** | Checks 8 governance rules: SCTE-35 readiness, regional broadcast laws, CPM floors, frequency caps, etc. | RED flags = deal blockers. AMBER flags = needs VP review. Show the specific rule that fired |
+| **Risk Scoring Agent** | Scores 3 risk dimensions: Delivery Risk, Yield Risk, Compliance Risk | A campaign with all three at \"High\" needs executive escalation |
+| **Recommendation Agent** | Picks the best compliant scenario or escalates | If no scenario passes all RED flags, it triggers escalation |
+
+### Phase 4: Guardrails Check
+
+**What it does:** A safety layer that verifies the recommendation doesn't violate any RED governance rules.
+
+**What to point out:** This is the \"trust layer\" — even if the AI recommends Scenario B, guardrails verify it independently. If a RED flag exists, it forces escalation regardless of what agents said.
+
+### Phase 5: Synthesizer
+
+**What it does:** Aggregates all agent findings into a single executive narrative and selects the final recommendation.
+
+**What to point out:** Read the executive narrative aloud — it's written in plain English that a VP Ad Sales can act on. It names the specific risks, quantifies the revenue impact, and states the recommended action.
+
+---
+
+## 4. The Dashboard — What Each Panel Shows
+
+After the orchestration completes, the dashboard appears with these panels:
+
+### Top Bar (Executive Summary)
+
+| Element | What It Shows |
+|---------|--------------|
+| **Campaign Name** | Advertiser + region (e.g., \"Ford Motor Co. — US\") |
+| **Campaign ID** | CAMP-3001 |
+| **Complexity Status** | \"Standard Approvals\", \"Requires Routing\", or \"Escalation Required\" |
+| **Approvals Required** | Who needs to sign off — \"VP Ad Sales\", \"Legal Compliance\", or \"None\" |
+| **Confidence Score** | 0-100% — how confident the system is in its recommendation. RED flag deals score 40-55%, clean deals score 88-95% |
+
+### Agent Recommendation Panel
+
+Shows the recommended scenario (A, B, or C) and the full executive narrative. The narrative references specific WBD products (Olli, StreamX, NEO) and quantifies the revenue impact.
+
+### Scenario Evaluation Table
+
+| Column | What It Means |
+|--------|--------------|
+| **Scenario** | A (Maximize Reach), B (Maximize Yield), C (Compliance-First) |
+| **Yield %** | The margin WBD earns on this campaign |
+| **Campaign Revenue** | Total revenue to WBD |
+| **CFO Esc.** | Whether the deal needs CFO approval (deals > $5M) |
+| **RFP Flag** | Whether this is a competitive RFP situation |
+
+The recommended scenario is marked with **(REC)**.
+
+### Governance & Risk Panel
+
+- **Red Flags** — Deal blockers. These must be resolved before the campaign can proceed. Examples: SCTE-35 not configured on live event, compliance violation (alcohol ad on kids' channel), inventory oversell
+- **Amber Flags** — Warnings that need VP review. Examples: CPM below floor, low Olli match rate, currency mismatch, frequency cap risk
+- **Clean** — Checks that passed
+
+Each flag is expandable with the specific issue description and recommended action.
+
+### System Traceability
+
+Audit UUIDs for every decision the system made — this is the compliance trail that proves the recommendation was generated through a governed process.
+
+---
+
+## 5. Demo Walkthrough Script (5 Minutes)
+
+Use this script when presenting to Nage Sethu's team or WBD executives.
+
+### Opening (30 seconds)
+
+> \"This is the WBD Converged AdTech Deal Engine. It's an AI-powered system that takes a cross-platform ad campaign — say Ford wants to reach 5 million truck enthusiasts during the NBA Playoffs across TNT and Max — and automatically analyzes it across 5 WBD systems, detects hidden risks, optimizes pricing, and delivers an executive-ready recommendation in seconds.\"
+
+### Run the Demo (2 minutes)
+
+1. Click the **Ford Motor Co.** card (or any campaign with a RED flag for maximum impact)
+2. As the orchestrator runs, narrate each phase:
+   - \"The planner just decided this campaign needs all 5 data extractors because it's a live sports event with cross-platform delivery\"
+   - \"Watch the tools pull data — it just found that SCTE-35 signals aren't configured for the TNT NBA feed\"
+   - \"The agents are now running in parallel — Compliance caught a RED flag, Yield Agent found the quoted CPM is 27% below floor\"
+3. When the dashboard appears:
+   - Point to the RED flag: \"This campaign would have caused dead air on TNT during the NBA Playoffs — that's $X in lost revenue per missed break\"
+   - Point to the scenario table: \"Scenario B recovers $600K by raising CPM to $38 and expanding to Discovery+ for reach\"
+
+### The Data Tables (1 minute)
+
+Click \"Data\" in the nav to open the raw data modal:
+> \"Behind the scenes, the system is working with 5 datasets that mirror WBD's real operational systems — ad campaigns from NEO, rate cards, StreamX inventory, insertion orders, and delivery incident history. Let me show you the inventory capacity table — see this row where scte35_configured is False for NBA Playoffs? That's what the agent caught.\"
+
+### Close (30 seconds)
+
+> \"What we've shown is that Straive can build an autonomous AI system that does what takes a sales ops team hours — pull data from 5 disconnected systems, run 8 governance checks, generate 3 optimized scenarios, and deliver an auditable recommendation. And this is just one of the 5 demo areas we've identified for WBD.\"
+
+---
+
+## 6. Mapping to WBD's Real Systems
+
+| Demo Component | WBD Real System | What Straive Would Build |
+|----------------|----------------|--------------------------|
+| Olli Match Rate checks | **Olli** (Audience Graph — 100M households, 700M devices) | Identity resolution & audience matching services |
+| Rate Card CPM floor enforcement | **NEO** (Self-serve ad platform) | Dynamic yield optimization models |
+| Inventory capacity & SCTE-35 checks | **StreamX** (Converged delivery platform) | Predictive signal monitoring & capacity forecasting |
+| Compliance rule engine | Regional broadcast law databases across 220 markets | Generative compliance bot trained on international broadcast laws |
+| Delivery incident analysis | Ad delivery monitoring systems | Predictive failure detection using historical incident patterns |
+
+---
+
+## 7. Key Terms Glossary
+
+| Term | Definition |
+|------|-----------|
+| **CPM** | Cost Per Mille — price per 1,000 ad impressions |
+| **SCTE-35** | The digital signal that tells a cable box to start a commercial break. If missing = \"dead air\" = lost revenue |
+| **Olli** | WBD's first-party audience identity engine. Unifies 700M device IDs into household-level profiles |
+| **NEO** | WBD's self-serve ad buying platform. Advertisers access all WBD inventory through one UI |
+| **StreamX** | WBD's converged ad product. Unifies linear TV, streaming, and digital inventory into one buy |
+| **SSAI** | Server-Side Ad Insertion — technology that stitches ads into the video stream on the server so they look seamless |
+| **Frequency Cap** | Maximum number of times one viewer should see the same ad in a given period |
+| **Fill Rate** | Percentage of available ad inventory that has been sold |
+| **IO (Insertion Order)** | The signed agreement between WBD and an advertiser specifying what was bought |
+| **Daypart** | Time segment of the broadcast day (Prime, Daytime, Late Night, etc.) |
+| **Converged AdTech** | The strategy of merging linear TV and digital ad sales into one automated system |
+| **Dead Air** | When no commercial plays during an ad break — direct revenue loss |
+
+---
+
+## 8. The 5 Probable Demos (Context from Research)
+
+This Deal Engine is one of 5 demo areas identified in the Straive research for WBD. The others are:
+
+| Demo | Problem It Solves |
+|------|------------------|
+| **1. Predictive Ad Break Signaling** | Computer Vision AI that watches live feeds and auto-triggers SCTE-35 signals when humans miss them |
+| **2. Ad Compliance** | Automating legal checks for ads across 220 countries without human review |
+| **3. Sales Analytics (This Demo)** | Gen AI BI assistant + autonomous deal structuring for Nage's ad sales team |
+| **4. Data Cleaning / LLM Wrangling** | Unifying 30+ years of legacy traffic logs to feed the Olli audience graph |
+| **5. Contextual Targeting** | Moving beyond mood tagging to intent detection — AI tags video frames with product categories |
+
+This Deal Engine demo covers Demo #3 and incorporates elements of #1 (SCTE-35 detection) and #2 (compliance rules).
+    </script>
+    <script>
+        marked.setOptions({ gfm: true, breaks: true });
+        const source = document.getElementById('guideMarkdown').textContent.trim();
+        document.getElementById('guideContent').innerHTML = marked.parse(source);
+    </script>
+</body>
+</html>

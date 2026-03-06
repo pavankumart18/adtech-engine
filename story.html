@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Analytics Story</title>
+    <meta name="description" content="A long-form data story on how the WBD Converged AdTech Deal Engine improves campaign yield while enforcing governance guardrails." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --bg: #f6f4ef;
+            --paper: #fffdf9;
+            --ink: #151515;
+            --muted: #5f5a54;
+            --hairline: #ddd6cd;
+            --accent: #ff6600;
+            --accent-deep: #c94d00;
+            --accent-soft: #fff1e5;
+            --red: #c72d2d;
+            --amber: #a35e00;
+            --green: #1e7a46;
+            --mono: 'IBM Plex Mono', monospace;
+            --serif: 'Libre Baskerville', serif;
+            --sans: 'Source Sans 3', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 20% 10%, #fff9f2 0%, transparent 38%),
+                radial-gradient(circle at 80% 0%, #fff6ec 0%, transparent 30%),
+                var(--bg);
+            line-height: 1.8;
+        }
+
+        .story-nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(8px);
+            background: rgba(246, 244, 239, 0.92);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .story-nav-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            font-size: 1rem;
+        }
+
+        .brand span {
+            color: var(--accent-deep);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 78px 28px 34px;
+            text-align: center;
+        }
+
+        .kicker {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 2.4px;
+            color: var(--accent-deep);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .headline {
+            font-family: var(--serif);
+            font-weight: 700;
+            line-height: 1.25;
+            font-size: clamp(2rem, 4.8vw, 3.5rem);
+            max-width: 900px;
+            margin: 0 auto 18px;
+        }
+
+        .dek {
+            max-width: 760px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 1.15rem;
+            line-height: 1.75;
+        }
+
+        .byline {
+            margin-top: 24px;
+            font-size: 0.84rem;
+            color: var(--muted);
+            letter-spacing: 0.4px;
+        }
+
+        .shell {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 28px 84px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 28px;
+        }
+
+        .story {
+            background: var(--paper);
+            border: 1px solid var(--hairline);
+            border-radius: 18px;
+            padding: 34px 34px 28px;
+            box-shadow: 0 8px 24px rgba(20, 20, 20, 0.04);
+        }
+
+        .story h2 {
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            line-height: 1.35;
+            margin: 30px 0 12px;
+        }
+
+        .story h3 {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            margin: 22px 0 10px;
+        }
+
+        .story p {
+            color: #24211f;
+            font-size: 1.03rem;
+            margin-bottom: 14px;
+        }
+
+        .lead {
+            font-size: 1.16rem;
+            line-height: 1.9;
+            color: #1f1c19;
+        }
+
+        .dropcap:first-letter {
+            float: left;
+            font-family: var(--serif);
+            font-size: 3.5rem;
+            line-height: 0.9;
+            padding-right: 8px;
+            color: var(--accent-deep);
+            font-weight: 700;
+        }
+
+        .insight-strip {
+            border-top: 2px solid var(--hairline);
+            border-bottom: 2px solid var(--hairline);
+            margin: 22px 0;
+            padding: 16px 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .insight {
+            padding: 8px 10px;
+        }
+
+        .insight .value {
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            color: var(--accent-deep);
+            line-height: 1.2;
+        }
+
+        .insight .label {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .callout {
+            margin: 20px 0;
+            padding: 14px 14px 14px 18px;
+            background: var(--accent-soft);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            color: #402418;
+            font-size: 0.95rem;
+        }
+
+        .pipeline {
+            margin: 18px 0 24px;
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .pipeline-row {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .pipeline-row:last-child {
+            border-bottom: none;
+        }
+
+        .pipeline-step {
+            background: #faf7f2;
+            border-right: 1px solid var(--hairline);
+            padding: 10px 12px;
+            font-weight: 700;
+            font-size: 0.86rem;
+        }
+
+        .pipeline-desc {
+            padding: 10px 12px;
+            font-size: 0.92rem;
+            color: #2a2825;
+        }
+
+        .table-wrap {
+            margin: 16px 0 20px;
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            overflow-x: auto;
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        th, td {
+            text-align: left;
+            border-bottom: 1px solid #ece7df;
+            padding: 10px 12px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #faf7f2;
+            color: #6a655f;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+        }
+
+        td {
+            font-size: 0.92rem;
+            color: #2a2724;
+        }
+
+        .badge {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .badge.red { color: var(--red); background: #fff0f0; }
+        .badge.amber { color: var(--amber); background: #fff8eb; }
+        .badge.green { color: var(--green); background: #edf9f1; }
+
+        .bars {
+            margin: 12px 0 22px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .bar {
+            display: grid;
+            grid-template-columns: 130px 1fr 52px;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.86rem;
+            color: #3b3834;
+        }
+
+        .bar-track {
+            background: #f0ebe3;
+            border-radius: 999px;
+            overflow: hidden;
+            height: 12px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+        }
+
+        .quote {
+            margin: 20px 0;
+            padding: 10px 0 10px 18px;
+            border-left: 3px solid var(--hairline);
+            font-family: var(--serif);
+            color: #2b2927;
+            font-size: 1.1rem;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 72px;
+            height: fit-content;
+            display: grid;
+            gap: 14px;
+        }
+
+        .side-card {
+            background: var(--paper);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .side-card h4 {
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6a655f;
+            margin-bottom: 8px;
+        }
+
+        .side-card p {
+            font-size: 0.88rem;
+            color: #2f2b28;
+            line-height: 1.65;
+        }
+
+        .mono {
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            color: #6a655f;
+            line-height: 1.55;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.84rem;
+            color: #6a655f;
+            text-align: center;
+        }
+
+        @media (max-width: 1024px) {
+            .shell {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 740px) {
+            .hero {
+                padding-top: 56px;
+            }
+            .story {
+                padding: 22px 18px;
+            }
+            .insight-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .pipeline-row {
+                grid-template-columns: 1fr;
+            }
+            .pipeline-step {
+                border-right: none;
+                border-bottom: 1px solid var(--hairline);
+            }
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="story-nav">
+        <div class="story-nav-inner">
+            <a href="." class="brand">WBD <span>Campaign Analytics Story</span></a>
+            <a href="index.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="kicker">Data Story | March 2026</div>
+        <h1 class="headline">What Happens When Campaign Decisions Move from Spreadsheets to an Orchestrated AI System</h1>
+        <p class="dek">
+            In this WBD demo, the same orchestration engine that drives the dashboard is reframed as a newsroom-style narrative: one request enters, five systems are reconciled, four specialist agents analyze the evidence, and governance guardrails decide what can actually go to market.
+        </p>
+        <div class="byline">By Analytics Team, WBD Converged AdTech Demo</div>
+    </header>
+
+    <div class="shell">
+        <article class="story">
+            <p class="lead dropcap">
+                Most campaign failures do not begin as dramatic failures. They begin as ordinary mismatches: a CPM quoted below floor, an audience segment with weak Olli match quality, a live event feed with incomplete SCTE-35 signaling, or an insertion order that should have been closed but remains active. Individually, each issue can look manageable. In aggregate, they shape the economics and risk posture of the campaign.
+            </p>
+
+            <div class="insight-strip">
+                <div class="insight">
+                    <div class="value">20</div>
+                    <div class="label">Campaign Cases</div>
+                </div>
+                <div class="insight">
+                    <div class="value">5</div>
+                    <div class="label">Source Datasets</div>
+                </div>
+                <div class="insight">
+                    <div class="value">4</div>
+                    <div class="label">Analytical Agents</div>
+                </div>
+                <div class="insight">
+                    <div class="value">3</div>
+                    <div class="label">Scenario Paths</div>
+                </div>
+            </div>
+
+            <h2>Executive Summary</h2>
+            <p>
+                The observed pattern across this dataset is clear: campaigns that preserve pricing integrity and technical readiness convert into higher yield with fewer escalations. Campaigns that start with weak economics can still be salvaged, but only through structured scenario redesign and strict governance checks.
+            </p>
+            <p>
+                In McKinsey-style terms, the operating question is not "Can this campaign run?" It is "Which scenario maximizes economic value while staying within enforceable constraints?" The engine answers that question by forcing every recommendation through a decision architecture rather than a single analyst judgment.
+            </p>
+
+            <div class="callout">
+                <strong>Primary insight:</strong> Scenario B (Maximize Yield) dominates when the campaign can clear floor CPM and compliance checks. Scenario C (Compliance-First) becomes the preferred route when RED constraints remain unresolved.
+            </div>
+
+            <h2>How the System Thinks</h2>
+            <p>
+                The orchestration flow visible in the dashboard is preserved exactly in this story. It behaves as a staged evidence pipeline: intent framing, plan generation, extraction, analysis, guardrail validation, synthesis.
+            </p>
+
+            <div class="pipeline">
+                <div class="pipeline-row">
+                    <div class="pipeline-step">1. Intent</div>
+                    <div class="pipeline-desc">Classifies the request as a campaign structuring problem with explicit goals: yield uplift, compliance, and delivery reliability.</div>
+                </div>
+                <div class="pipeline-row">
+                    <div class="pipeline-step">2. Planner</div>
+                    <div class="pipeline-desc">Selects a minimal tool/agent plan based on risk profile rather than hard-coded sequencing.</div>
+                </div>
+                <div class="pipeline-row">
+                    <div class="pipeline-step">3. Tool Extraction</div>
+                    <div class="pipeline-desc">Pulls rows from ad campaigns, rate cards, inventory capacity, advertiser IOs, and incident logs.</div>
+                </div>
+                <div class="pipeline-row">
+                    <div class="pipeline-step">4. Agent Analysis</div>
+                    <div class="pipeline-desc">Yield agent models economics, compliance agent runs rulebook checks, risk agent scores exposure dimensions.</div>
+                </div>
+                <div class="pipeline-row">
+                    <div class="pipeline-step">5. Guardrails + Synthesis</div>
+                    <div class="pipeline-desc">Blocks non-compliant recommendations and emits a final executive narrative with scenario choice and escalation state.</div>
+                </div>
+            </div>
+
+            <h2>Risk Distribution in the Demo Portfolio</h2>
+            <p>
+                The campaign set is intentionally heterogeneous. Four cases include RED blockers, ten have AMBER-only findings, and six are clean/mostly clean. This spread gives the orchestrator meaningful branching behavior, including escalation paths and recommendation pivots.
+            </p>
+
+            <div class="bars">
+                <div class="bar">
+                    <div>RED Cases</div>
+                    <div class="bar-track"><div class="bar-fill" style="width:20%;"></div></div>
+                    <div>4</div>
+                </div>
+                <div class="bar">
+                    <div>AMBER Cases</div>
+                    <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+                    <div>10</div>
+                </div>
+                <div class="bar">
+                    <div>Clean Cases</div>
+                    <div class="bar-track"><div class="bar-fill" style="width:30%;"></div></div>
+                    <div>6</div>
+                </div>
+            </div>
+
+            <h3>Confidence Bands by Severity</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Portfolio Tier</th>
+                            <th>Confidence Range</th>
+                            <th>Interpretation</th>
+                            <th>Typical Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge red">RED</span> Blocked</td>
+                            <td>0.44-0.52</td>
+                            <td>Model confidence intentionally depressed due to unresolved governance blockers.</td>
+                            <td>Route to VP Ad Sales + remediation owners.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge amber">AMBER</span> Review</td>
+                            <td>0.70-0.85</td>
+                            <td>Economically viable with targeted fixes (pricing, matching, frequency, currency alignment).</td>
+                            <td>Approve conditionally with optimization tasks.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge green">GREEN</span> Ready</td>
+                            <td>0.88-0.95</td>
+                            <td>Strong economics and low operational/compliance friction.</td>
+                            <td>Proceed with normal routing.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Governance Rules that Matter Most</h2>
+            <p>
+                In operational terms, the high-impact rules are those that can stop delivery or force legal exposure. In this environment, SCTE-35 readiness and regional compliance violations are hard stops, while floor CPM and frequency cap concerns are conditional constraints that alter routing and scenario selection.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rule ID</th>
+                            <th>Severity Pattern</th>
+                            <th>Business Consequence</th>
+                            <th>Observed Control Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>R_SCTE35_NOT_CONFIGURED</code></td>
+                            <td><span class="badge red">RED</span></td>
+                            <td>Live event monetization risk and delivery failure.</td>
+                            <td>Campaign blocked until signal markers are configured.</td>
+                        </tr>
+                        <tr>
+                            <td><code>R_COMPLIANCE_VIOLATION</code></td>
+                            <td><span class="badge red">RED</span></td>
+                            <td>Regulatory and brand-safety exposure.</td>
+                            <td>Inventory removed and routed to approved slate.</td>
+                        </tr>
+                        <tr>
+                            <td><code>R_BELOW_FLOOR_CPM</code></td>
+                            <td><span class="badge amber">AMBER</span></td>
+                            <td>Yield erosion and pricing leakage.</td>
+                            <td>VP review and scenario reprice to floor-aligned CPM.</td>
+                        </tr>
+                        <tr>
+                            <td><code>R_FREQUENCY_CAP_RISK</code></td>
+                            <td><span class="badge amber">AMBER</span></td>
+                            <td>User fatigue, performance decay, and incident recurrence.</td>
+                            <td>Pacing and cap policies tightened pre-launch.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="quote">
+                The key design choice is structural: recommendation quality is measured not only by projected revenue, but by the probability that revenue can be delivered without violation.
+            </div>
+
+            <h2>Scenario Economics: Why "Maximize Yield" Often Wins</h2>
+            <p>
+                Scenario A broadens distribution and accepts lower CPM. Scenario B increases concentration on premium inventory and lifts pricing toward floor-plus logic. Scenario C strips risky inventory to minimize governance exposure. In the current dataset, Scenario B is typically optimal when no RED constraint remains active.
+            </p>
+            <p>
+                This is a classic value-vs-feasibility frontier. The engine formalizes the trade-off and documents it in an executive narrative that can be audited.
+            </p>
+
+            <h3>Scenario Comparison Framework</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Primary Objective</th>
+                            <th>Expected Yield Profile</th>
+                            <th>Governance Posture</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A: Maximize Reach</td>
+                            <td>Expand footprint across more platforms</td>
+                            <td>Lower than B due to softer CPM</td>
+                            <td>Moderate, depends on inventory mix</td>
+                        </tr>
+                        <tr>
+                            <td>B: Maximize Yield</td>
+                            <td>Increase unit economics on premium inventory</td>
+                            <td>Highest in most compliant cases</td>
+                            <td>Good when floor/compliance checks pass</td>
+                        </tr>
+                        <tr>
+                            <td>C: Compliance-First</td>
+                            <td>Eliminate risk vectors before launch</td>
+                            <td>Lower upside than B</td>
+                            <td>Strongest control posture</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Operating Implications for Ad Ops Leaders</h2>
+            <p>
+                The larger implication is organizational, not technical. When campaign routing, pricing discipline, and technical readiness are encoded as machine-enforced controls, planning discussions change from opinion-based arguments to evidence-based decisions.
+            </p>
+            <p>
+                Teams can spend less time debating whether a flag is "serious" and more time deciding which corrective action produces the highest economically feasible outcome. That is the core shift this demo is designed to make visible.
+            </p>
+
+            <h3>What to Watch Next</h3>
+            <p>
+                A natural next expansion is feedback learning from post-flight outcomes: actual delivery quality, realized eCPM, and incident recurrence by platform mix. That would allow confidence scores to evolve from static policy confidence to empirically calibrated confidence.
+            </p>
+
+            <div class="footer">
+                <p><strong>WBD Converged AdTech Deal Engine</strong></p>
+                <p>Long-form data story for the same orchestrator workflow shown in the dashboard.</p>
+                <p><a href="index.html">Return to Dashboard</a></p>
+            </div>
+        </article>
+
+        <aside class="sidebar">
+            <div class="side-card">
+                <h4>At a Glance</h4>
+                <p>
+                    This story is a narrative layer on top of the same runnable demo pipeline: card selection, orchestrator animation, data extraction, agent analysis, guardrails, and recommendation output.
+                </p>
+            </div>
+
+            <div class="side-card">
+                <h4>Data Scope</h4>
+                <p>
+                    <strong>ad_campaigns.csv</strong>, <strong>rate_cards.csv</strong>, <strong>inventory_capacity.csv</strong>, <strong>advertiser_ios.csv</strong>, and <strong>delivery_incidents.csv</strong>.
+                </p>
+            </div>
+
+            <div class="side-card">
+                <h4>Decision Logic</h4>
+                <div class="mono">if scte35_not_configured and live_event:
+    block campaign
+if quoted_cpm < floor_cpm * 0.80:
+    route VP approval
+if compliance_violation:
+    remove inventory</div>
+            </div>
+
+            <div class="side-card">
+                <h4>Agent Stack</h4>
+                <p>
+                    Yield &amp; Scenarios Agent, Compliance &amp; Signal Agent, Risk Scoring Agent, and Recommendation Agent.
+                </p>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>
